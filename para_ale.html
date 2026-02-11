@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ale 💌</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:auto;
+
+}
+
+.container{
+    text-align:center;
+    padding:20px;
+    width:100%;
+    max-width:400px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4b7d;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    margin:10px;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+.carta, .propuesta, .final, .flores{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    animation: aparecer 0.8s ease forwards;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    color:#ff4b7d;
+}
+
+p{
+    color:#444;
+    line-height:1.6;
+}
+
+.firma{
+    margin-top:20px;
+    font-weight:bold;
+    color:#ff4b7d;
+}
+
+.botones{
+    margin-top:20px;
+    position:relative;
+    height:120px;
+}
+
+#noBtn{
+    position:absolute;
+}
+
+/* Animación ramo */
+.ramo{
+    font-size:60px;
+    animation: crecer 1s ease forwards;
+}
+
+@keyframes crecer{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <button id="btnInicio" onclick="abrirCarta()">Haz clic aquí 💌</button>
+
+    <div class="carta" id="carta">
+        <h1>Feliz 14 de Febrero, Ale ❤️</h1>
+        <p>
+            Ale… la verdad es que ya no puedo hacer como si lo que siento fuera algo pequeño. Desde que empezamos a hablar te metiste en mi cabeza y en mi corazón de una forma que no esperaba. Me importas muchísimo, más de lo normal, más de lo que pensé que podía pasar con alguien que conocí así.
+
+Pienso en ti todos los días. A veces me sorprendo sonriendo por algo que dijiste, o esperando tu mensaje como si fuera lo mejor del día. No es algo superficial ni pasajero. Yo cuando quiero, quiero de verdad. No sé sentir a medias. Y contigo todo lo que siento es intenso, claro y real.
+
+Para mí eres la chica más hermosa del mundo. No lo digo por decir, lo digo porque así lo veo yo. Tienes algo que me atrapa completamente. Me tienes mal, pero de la mejor manera posible. Si esto es estar “enfermo” por alguien, entonces sí… estoy totalmente enfermo por ti.
+        </p>
+        <p>Hoy solo quería decirte algo simple y sincero: <strong>Te amo.</strong></p>
+        <div class="firma">Con cariño, Zaza ❤️</div>
+        <button onclick="irPropuesta()">Continuar ➜</button>
+    </div>
+
+    <div class="propuesta" id="propuesta">
+        <h1 id="pregunta">Te quieres casar conmigo ❤️</h1>
+
+        <div class="botones">
+            <button onclick="aceptar()">Sí 💍</button>
+            <button id="noBtn" onclick="moverNo()">No</button>
+        </div>
+    </div>
+
+    <div class="final" id="final">
+        <h1>Oficialmente comprometidos ❤️</h1>
+        <p>Prometo hacerte feliz todos los días, Ale.</p>
+        <div class="firma">Atte: Zazita 💖</div>
+        <button onclick="mostrarFlores()">Última sorpresa 🌹</button>
+    </div>
+
+    <div class="flores" id="flores">
+        <h1>Para ti 💐</h1>
+        <div class="ramo">💐🌹🌷🌺🌸</div>
+        <p>Porque si no puedo dártelas en persona, te las doy así ❤️</p>
+    </div>
+
+</div>
+
+<script>
+
+function abrirCarta(){
+    document.getElementById("btnInicio").style.display="none";
+    document.getElementById("carta").style.display="block";
+}
+
+function irPropuesta(){
+    document.getElementById("carta").style.display="none";
+    document.getElementById("propuesta").style.display="block";
+}
+
+function aceptar(){
+    document.getElementById("propuesta").style.display="none";
+    document.getElementById("final").style.display="block";
+}
+
+function moverNo(){
+    let boton = document.getElementById("noBtn");
+    let pregunta = document.getElementById("pregunta");
+
+    pregunta.innerText = "¿Cómo que no >:v? di que sí ❤️";
+
+    let randomX = Math.floor(Math.random()*120);
+    let randomY = Math.floor(Math.random()*60);
+
+    boton.style.left = randomX + "px";
+    boton.style.top = randomY + "px";
+}
+
+function mostrarFlores(){
+    document.getElementById("final").style.display="none";
+    document.getElementById("flores").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
